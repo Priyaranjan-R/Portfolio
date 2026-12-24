@@ -2,28 +2,42 @@ import React from "react";
 import { motion } from "framer-motion";
 import { projects } from "../constants/projects";
 
+const tones = ["project-tone-blue", "project-tone-rust", "project-tone-ink", "project-tone-sand"];
+
 export default function Projects() {
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
-      <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div><p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">Selected work</p><h2 className="text-3xl font-bold text-white sm:text-4xl">Projects & engineering</h2></div>
-        <a href="https://github.com/Priyaranjan-R" target="_blank" rel="noreferrer" className="text-sm text-cyan-300 hover:text-white">More on GitHub ↗</a>
+    <section id="projects" className="section-shell projects-section">
+      <div className="section-heading projects-heading">
+        <p className="eyebrow">Selected work / 03</p>
+        <h2>Ideas into <em>systems.</em></h2>
+        <p className="section-intro">A selection of things I’ve built, explored and learned from — across software, algorithms and applied machine learning.</p>
       </div>
-      <div className="grid gap-5 md:grid-cols-2">
+      <div className="project-case-list">
         {projects.map((project, i) => (
-          <motion.article key={project.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className="flex h-full flex-col rounded-2xl border border-zinc-800 bg-[#111116]/90 p-6 transition hover:-translate-y-1 hover:border-cyan-500/50">
-            <div className="flex items-start justify-between gap-3"><span className="text-xs uppercase tracking-[0.18em] text-zinc-500">{project.category}</span><span className="text-cyan-300">↗</span></div>
-            <h3 className="mt-4 text-xl font-semibold text-white">{project.title}</h3>
-            <p className="mt-3 flex-1 text-sm leading-7 text-zinc-400">{project.description}</p>
-            <div className="mt-5 flex flex-wrap gap-2">{project.tech.map(tag => <span key={tag} className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-300">{tag}</span>)}</div>
-            <div className="mt-6 flex gap-5 text-sm">
-              {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="text-cyan-300 hover:text-white">Source ↗</a>}
-              {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="text-cyan-300 hover:text-white">Live demo ↗</a>}
-              {!project.link && !project.demo && <span className="text-zinc-500">Details available on request</span>}
+          <motion.article key={project.title} className="project-case" initial={{ opacity: 0, y: 38 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.7, delay: (i % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}>
+            <div className={"project-art " + tones[i % tones.length]} aria-hidden="true">
+              <span className="project-art-index">{project.number || String(i + 1).padStart(2, "0")}</span>
+              <span className="project-art-word">{project.title}</span>
+              <span className="project-art-orbit project-art-orbit-a" />
+              <span className="project-art-orbit project-art-orbit-b" />
+              <span className="project-art-caption">{project.category}</span>
+            </div>
+            <div className="project-copy">
+              <p className="eyebrow">{project.category}</p>
+              <h3>{project.title}</h3>
+              <p className="project-subtitle">{project.subtitle}</p>
+              <p className="project-description">{project.description}</p>
+              <div className="tag-list">{project.tech.map(tag => <span className="tag" key={tag}>{tag}</span>)}</div>
+              <div className="project-links">
+                {project.link && <a href={project.link} target="_blank" rel="noreferrer">Repository <span>↗</span></a>}
+                {project.demo && <a href={project.demo} target="_blank" rel="noreferrer">Live experience <span>↗</span></a>}
+                {!project.link && !project.demo && <span className="private-note">Academic project · details available on request</span>}
+              </div>
             </div>
           </motion.article>
         ))}
       </div>
+      <div className="projects-footnote"><span>More experiments and code</span><a href="https://github.com/Priyaranjan-R" target="_blank" rel="noreferrer">Explore GitHub ↗</a></div>
     </section>
   );
 }
