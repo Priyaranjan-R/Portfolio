@@ -8,7 +8,7 @@ export const projects = [
     tech: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"],
     link: "https://github.com/Priyaranjan-R/NextRec",
     demo: "https://nextrec.netlify.app/",
-    thumbnail: "https://image.thum.io/get/width/1200/crop/700/https://nextrec.netlify.app/",
+    thumbnail: "/images/nextrec-preview.webp",
     thumbnailAlt: "NextRec recommendation platform interface",
   },
   {
