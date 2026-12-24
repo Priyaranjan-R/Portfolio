@@ -15,12 +15,15 @@ export default function Projects() {
       <div className="project-case-list">
         {projects.map((project, i) => (
           <motion.article key={project.title} className="project-case" initial={{ opacity: 0, y: 38 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.7, delay: (i % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}>
-            <div className={"project-art " + tones[i % tones.length]} aria-hidden="true">
-              <span className="project-art-index">{project.number || String(i + 1).padStart(2, "0")}</span>
-              <span className="project-art-word">{project.title}</span>
-              <span className="project-art-orbit project-art-orbit-a" />
-              <span className="project-art-orbit project-art-orbit-b" />
-              <span className="project-art-caption">{project.category}</span>
+            <div className={"project-art " + tones[i % tones.length]} aria-label={project.thumbnailAlt || project.title + " preview"}>
+              {project.thumbnail ? <img className="project-thumbnail" src={project.thumbnail} alt={project.thumbnailAlt} loading="lazy" /> : <>
+                <span className="project-art-index">{project.number || String(i + 1).padStart(2, "0")}</span>
+                <span className="project-art-word">{project.title}</span>
+                <span className="project-art-orbit project-art-orbit-a" />
+                <span className="project-art-orbit project-art-orbit-b" />
+                <span className="project-art-caption">{project.category}</span>
+              </>}
+              {project.thumbnail && <span className="project-preview-label">LIVE PROJECT PREVIEW</span>}
             </div>
             <div className="project-copy">
               <p className="eyebrow">{project.category}</p>
