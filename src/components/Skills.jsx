@@ -1,63 +1,26 @@
 import React from "react";
 import { motion } from "framer-motion";
 
-const skills = [
-  "React",
-  "JavaScript",
-  "Tailwind CSS",
-  "Node.js",
-  "Python",
-  "MQTT",
-  "OpenCV",
-  "MongoDB",
-  "C/C++",
-  "Framer Motion",
-  "PostgreSQL",
-  "Git & GitHub",
+const groups = [
+  { title: "Languages", items: ["Python", "C", "C++", "Java", "JavaScript", "TypeScript", "SQL"] },
+  { title: "Web & Backend", items: ["React", "Node.js", "Express", "FastAPI", "REST APIs", "Tailwind CSS"] },
+  { title: "Data & AI", items: ["Pandas", "NumPy", "Scikit-learn", "PaddleOCR", "Transformers", "OpenCV"] },
+  { title: "Systems & Tools", items: ["PostgreSQL", "MySQL", "MongoDB", "Prisma", "Git & GitHub", "Linux", "MQTT"] },
 ];
 
-const fadeIn = {
-  hidden: { opacity: 0, y: 30 },
-  visible: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.05, duration: 0.5 },
-  }),
-};
-
-function Skills() {
+export default function Skills() {
   return (
-    <section
-      id="skills"
-      className="py-24 px-6 sm:px-16 bg-zinc-950 text-white text-center"
-    >
-      <motion.h2
-        className="text-4xl font-bold mb-12"
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6 }}
-        viewport={{ once: true }}
-      >
-        🛠️ Tech I Use
-      </motion.h2>
-
-      <div className="flex flex-wrap gap-4 justify-center max-w-5xl mx-auto">
-        {skills.map((skill, i) => (
-          <motion.div
-            key={skill}
-            className="px-4 py-2 rounded-full border border-zinc-700 bg-zinc-800 text-sm text-white hover:bg-zinc-700 transition"
-            variants={fadeIn}
-            initial="hidden"
-            whileInView="visible"
-            custom={i}
-            viewport={{ once: true }}
-          >
-            {skill}
+    <section id="skills" className="mx-auto max-w-6xl px-6 py-24">
+      <p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">Technical toolkit</p>
+      <h2 className="mb-12 text-3xl font-bold text-white sm:text-4xl">Tools I work with</h2>
+      <div className="grid gap-5 sm:grid-cols-2">
+        {groups.map((group, index) => (
+          <motion.div key={group.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.07 }} className="rounded-2xl border border-zinc-800 bg-white/[0.03] p-6">
+            <h3 className="mb-4 font-semibold text-cyan-200">{group.title}</h3>
+            <div className="flex flex-wrap gap-2">{group.items.map(item => <span key={item} className="rounded-full border border-zinc-700 px-3 py-1.5 text-xs text-zinc-300">{item}</span>)}</div>
           </motion.div>
         ))}
       </div>
     </section>
   );
 }
-
-export default Skills;
