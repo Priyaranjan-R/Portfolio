@@ -1,10 +1,11 @@
-@import url('https://fonts.googleapis.com/css2?family=Fira+Code&display=swap');
-
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-
-body {
-  font-family: 'Fira Code', monospace;
-}
+:root { color-scheme: dark; font-family: 'DM Sans', sans-serif; background: #09090f; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body { margin: 0; min-width: 320px; background: #09090f; font-family: 'DM Sans', sans-serif; }
+h1, h2, h3, nav { font-family: 'Space Grotesk', sans-serif; }
+::selection { background: rgba(34, 211, 238, .28); color: #fff; }
+a:focus-visible, button:focus-visible { outline: 2px solid #67e8f9; outline-offset: 4px; }
