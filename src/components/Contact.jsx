@@ -1,64 +1,19 @@
 import React from "react";
-import { motion } from "framer-motion";
-import { FaGithub, FaLinkedin, FaEnvelope, FaLocationDot, FaCode } from "react-icons/fa6";
-import { SiLeetcode } from "react-icons/si";
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 40 },
-  visible: { opacity: 1, y: 0 },
-};
+import { FaGithub, FaLinkedin, FaEnvelope } from "react-icons/fa6";
 
 export default function Contact() {
+  const links = [
+    { label: "GitHub", href: "https://github.com/Priyaranjan-R", icon: <FaGithub /> },
+    { label: "LinkedIn", href: "https://linkedin.com/in/priyaranjan-r-31885127a", icon: <FaLinkedin /> },
+    { label: "Email", href: "mailto:rpriyaranjan63@gmail.com", icon: <FaEnvelope /> },
+  ];
   return (
-    <section id="contact" className="py-24 px-6 max-w-4xl mx-auto">
-      <motion.h2
-        className="text-3xl sm:text-4xl font-bold text-center text-cyan-400 mb-12"
-        variants={fadeIn}
-        initial="hidden"
-        whileInView="visible"
-        transition={{ duration: 0.6 }}
-      >
-        📬 Let’s Connect
-      </motion.h2>
-
-      <motion.div
-        className="flex flex-col sm:flex-row justify-center items-center gap-8 text-zinc-200 text-lg"
-        variants={fadeIn}
-        initial="hidden"
-        whileInView="visible"
-        transition={{ duration: 0.8 }}
-      >
-        <a
-          href="https://github.com/Priyaranjan-R"
-          target="_blank"
-          className="flex items-center gap-2 hover:text-fuchsia-400 transition"
-        >
-          <FaGithub size={20} /> GitHub
-        </a>
-        <a
-          href="https://linkedin.com/in/priyaranjan-r-31885127a"
-          target="_blank"
-          className="flex items-center gap-2 hover:text-blue-400 transition"
-        >
-          <FaLinkedin size={20} /> LinkedIn
-        </a>
-        <a
-          href="https://leetcode.com/u/HoXyP2fbbE/"
-          target="_blank"
-          className="flex items-center gap-2 hover:text-yellow-300 transition"
-        >
-          <SiLeetcode size={20} /> LeetCode
-        </a>
-        <a
-          href="mailto:rpriyaranjan63@gmail.com"
-          className="flex items-center gap-2 hover:text-rose-300 transition"
-        >
-          <FaEnvelope size={20} /> Email
-        </a>
-        <div className="flex items-center gap-2 text-zinc-400">
-          <FaLocationDot size={20} /> Chennai, India
-        </div>
-      </motion.div>
+    <section id="contact" className="mx-auto max-w-4xl px-6 py-24 text-center">
+      <p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">Contact</p>
+      <h2 className="text-3xl font-bold text-white sm:text-4xl">Let’s build something meaningful.</h2>
+      <p className="mx-auto mt-5 max-w-xl leading-7 text-zinc-400">I’m open to conversations about graduate research, software engineering, AI/ML and collaborative projects.</p>
+      <div className="mt-9 flex flex-wrap justify-center gap-4">{links.map(item => <a key={item.label} href={item.href} target={item.href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer" className="inline-flex items-center gap-3 rounded-full border border-zinc-700 px-5 py-3 text-sm text-zinc-200 transition hover:border-cyan-300 hover:text-cyan-300">{item.icon}{item.label}</a>)}</div>
+      <p className="mt-14 text-xs text-zinc-600">Chennai, India · © {new Date().getFullYear()} Priyaranjan Ravi</p>
     </section>
   );
 }
