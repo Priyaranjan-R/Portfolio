@@ -82,3 +82,22 @@ a:focus-visible, button:focus-visible { outline: 2px solid #59879f; outline-offs
 .certifications-section { border-top:1px solid #ded5c7; }.certification-list { border-top:1px solid #d9d0c2; }.certification-row { display:grid; grid-template-columns:45px 1fr 25px; gap:15px; align-items:center; padding:21px 0; border-bottom:1px solid #d9d0c2; text-decoration:none; transition:padding .25s ease; }.certification-row:hover { padding-left:10px; }.certification-index { color:#c46a46; font:12px 'DM Mono',monospace; }.certification-row strong { display:block; color:#292725; font:600 16px 'Space Grotesk',sans-serif; }.certification-row small { display:block; margin-top:5px; color:#827b70; font-size:12px; }.certification-arrow { color:#59879f; }
 
 .project-thumbnail { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s ease; }.project-case:hover .project-thumbnail { transform:scale(1.035); filter:saturate(1.08); }.project-preview-label { position:absolute; z-index:3; left:18px; bottom:16px; padding:7px 10px; background:rgba(23,23,23,.78); color:#f7eede; font:10px 'DM Mono',monospace; letter-spacing:.1em; backdrop-filter:blur(8px); }
+
+/* Refined editorial typography: quieter, more human, less template-like. */
+body { font-family: 'DM Sans', Arial, sans-serif; font-size:15px; letter-spacing:0; -webkit-font-smoothing:antialiased; }
+p { letter-spacing:0; }
+.eyebrow { font-family:'DM Sans',Arial,sans-serif; font-size:10px; font-weight:600; letter-spacing:.09em; text-transform:uppercase; }
+.section-heading h2,.about-intro h2,.contact-inner h2 { font-family:Georgia,'Times New Roman',serif; font-weight:500; letter-spacing:-.045em; line-height:1.06; }
+.section-heading h2 em,.about-intro h2 em,.contact-inner h2 em { font-style:italic; font-weight:400; }
+.project-copy { padding:28px 24px 30px; }
+.project-copy h3 { font-family:Georgia,'Times New Roman',serif; font-size:clamp(1.7rem,2.5vw,2.15rem); font-weight:500; letter-spacing:-.035em; }
+.project-subtitle { margin-top:5px; font-size:14px; color:#827b70; }
+.project-description { margin:12px 0 18px; color:#777168; font-size:14px; line-height:1.75; font-weight:400; }
+.project-copy .tag-list { gap:8px; }
+.project-copy .tag-list .tag { padding:7px 12px; border:1px solid #ded5c7; border-radius:999px; background:transparent; color:#746e64; font-size:11px; font-weight:400; }
+.project-links { gap:24px; margin-top:18px; }
+.project-links a,.projects-footnote a { color:#64818c; font-size:13px; font-weight:500; }
+.project-art { border-radius:2px; }
+.project-thumbnail { object-fit:cover; object-position:top center; }
+.skill-group h3,.interest-row h3,.experience-titleline h3 { font-family:Georgia,'Times New Roman',serif; font-weight:500; letter-spacing:-.02em; }
+@media (max-width:760px) { .project-copy { padding:24px 4px; } }
