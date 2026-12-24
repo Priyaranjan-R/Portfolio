@@ -2,38 +2,28 @@ import React from "react";
 import { motion } from "framer-motion";
 
 const interests = [
-  { title: "Applied AI & Machine Learning", desc: "Building and evaluating practical ML pipelines, with an interest in model reliability and real-world data." },
-  { title: "Software Engineering", desc: "Designing maintainable applications, developer-facing tools, APIs and systems that are useful beyond a demo." },
-  { title: "Intelligent & Real-time Systems", desc: "Connecting software with the physical world through sensor data, signal processing, messaging and robotics." },
+  { number: "01", title: "Software Engineering", desc: "How do we design software that remains understandable, maintainable and dependable as systems grow?" },
+  { number: "02", title: "Applied AI & Machine Learning", desc: "Building practical ML and document-intelligence workflows, while staying attentive to data quality and evaluation." },
+  { number: "03", title: "Intelligent & Real-time Systems", desc: "Connecting software to the physical world through telemetry, signal processing, messaging and robotics." },
 ];
 
 export default function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-24">
-      <div className="grid gap-12 md:grid-cols-[1.05fr_0.95fr] md:items-start">
-        <div>
-          <p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">A little context</p>
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">Engineer first. <span className="text-cyan-300">Curious always.</span></h2>
-          <p className="mt-7 leading-8 text-zinc-400">
-            I’m a B.Tech Computer Science and Engineering student at SASTRA Deemed University. I enjoy understanding how systems work under the hood and translating ideas into usable software. My experience spans backend development, applied AI, document intelligence, recommendation systems, industrial monitoring and robotics.
-          </p>
-          <p className="mt-5 leading-8 text-zinc-400">
-            I’m currently exploring research opportunities where software engineering and intelligent systems meet. I value careful experimentation, clear technical reasoning and building things that can be tested in practice.
-          </p>
-          <div className="mt-8 rounded-2xl border border-cyan-500/25 bg-cyan-400/[0.05] p-5">
-            <p className="text-xs uppercase tracking-[0.2em] text-cyan-300">Education</p>
-            <h3 className="mt-2 font-semibold text-white">B.Tech in Computer Science and Engineering</h3>
-            <p className="mt-1 text-sm text-zinc-400">SASTRA Deemed University · Expected 2027</p>
-          </div>
-        </div>
-        <div className="grid gap-4">
-          {interests.map((item, index) => (
-            <motion.article key={item.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * 0.08 }} className="rounded-2xl border border-zinc-800 bg-white/[0.03] p-5">
-              <h3 className="font-semibold text-cyan-200">{item.title}</h3>
-              <p className="mt-2 text-sm leading-6 text-zinc-400">{item.desc}</p>
-            </motion.article>
-          ))}
-        </div>
+    <section id="about" className="section-shell about-section">
+      <div className="about-intro">
+        <p className="eyebrow">A little about me / 01</p>
+        <h2>Curiosity is the<br /><em>starting point.</em></h2>
+        <p className="about-lead">I’m a Computer Science and Engineering student at SASTRA Deemed University, drawn to the mechanisms behind useful technology.</p>
+        <p className="about-body">I enjoy moving between layers of a problem — understanding the data, designing the backend, building the interface and figuring out how the pieces work together. My experience spans software development, applied AI, document processing, industrial IoT and robotics.</p>
+        <div className="education-note"><span className="eyebrow">Currently</span><strong>B.Tech · Computer Science & Engineering</strong><span>SASTRA Deemed University · Expected 2027</span></div>
+      </div>
+      <div className="interest-panel">
+        <p className="eyebrow">Questions I’m interested in</p>
+        {interests.map((item, i) => (
+          <motion.article className="interest-row" key={item.number} initial={{ opacity: 0, x: 24 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.6, delay: i * 0.1 }}>
+            <span className="interest-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.desc}</p></div><span className="interest-arrow">↗</span>
+          </motion.article>
+        ))}
       </div>
     </section>
   );
