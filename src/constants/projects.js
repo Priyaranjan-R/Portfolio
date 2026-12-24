@@ -2,7 +2,7 @@ export const projects = [
   {
     title: "NavX — Pathfinding Visualizer",
     category: "Algorithms · Interactive systems",
-    description: "A browser-based interactive simulator for exploring pathfinding algorithms including A*, Dijkstra, BFS and DFS. Built with React to make algorithm behaviour visible and easier to understand. Developed collaboratively; see the repository for implementation details.",
+    description: "A browser-based interactive simulator for exploring pathfinding algorithms, including breadth-first search and depth-first search. Built collaboratively with React to make algorithm behaviour visible and easier to understand.",
     tech: ["React", "JavaScript", "Algorithms"],
     link: "https://github.com/Priyaranjan-R/NavX",
     demo: "https://navx-public.vercel.app/",
@@ -34,7 +34,7 @@ export const projects = [
   {
     title: "Early-Onset AMD Prediction",
     category: "Undergraduate minor project · Machine learning",
-    description: "A collaborative college minor project exploring classification of early-onset age-related macular degeneration using systemic health biomarkers. The work included preprocessing, model comparisons and a prediction interface. Results were exploratory and should not be interpreted as clinical validation.",
+    description: "A collaborative college minor project exploring classification of early-onset age-related macular degeneration using systemic health biomarkers. The work included preprocessing, model comparisons and a prototype prediction interface. Results were preliminary and should not be interpreted as clinical validation.",
     tech: ["Python", "Scikit-learn", "Random Forest", "XGBoost"],
     link: "",
     demo: "",
