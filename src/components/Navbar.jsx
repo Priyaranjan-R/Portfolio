@@ -1,36 +1,12 @@
 import React from "react";
 
 export default function Navbar() {
+  const links = [["About", "#about"], ["Experience", "#experience"], ["Projects", "#projects"], ["Contact", "#contact"]];
   return (
-    <nav className="fixed top-0 left-0 w-full z-50 px-6 py-4 bg-black/50 backdrop-blur-md border-b border-fuchsia-800 flex justify-between items-center font-mono text-white text-sm sm:text-base">
-      {/* Logo */}
-      <a
-        href="#hero"
-        className="text-cyan-300 text-xl font-bold tracking-wide hover:scale-105 transition-transform drop-shadow-[0_0_8px_#00f2ff]"
-      >
-        &lt;Priyaranjan<span className="text-pink-400">Dev</span>/&gt;
-      </a>
-
-      {/* Navigation Links */}
-      <div className="space-x-4 text-fuchsia-300">
-        <a
-          href="#about"
-          className="hover:text-pink-300 transition-all duration-200 hover:underline"
-        >
-          About
-        </a>
-        <a
-          href="#projects"
-          className="hover:text-pink-300 transition-all duration-200 hover:underline"
-        >
-          Projects
-        </a>
-        <a
-          href="#contact"
-          className="hover:text-pink-300 transition-all duration-200 hover:underline"
-        >
-          Contact
-        </a>
+    <nav className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#09090f]/75 px-5 py-4 text-sm text-zinc-300 backdrop-blur-xl">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4">
+        <a href="#hero" className="font-semibold tracking-tight text-white">PR<span className="text-cyan-300">.</span></a>
+        <div className="flex flex-wrap justify-end gap-3 sm:gap-6">{links.map(([label, href]) => <a key={href} href={href} className="transition hover:text-cyan-300">{label}</a>)}</div>
       </div>
     </nav>
   );
