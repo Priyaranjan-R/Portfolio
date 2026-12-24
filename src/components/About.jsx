@@ -20,6 +20,11 @@ export default function About() {
           <p className="mt-5 leading-8 text-zinc-400">
             I’m currently exploring research opportunities where software engineering and intelligent systems meet. I value careful experimentation, clear technical reasoning and building things that can be tested in practice.
           </p>
+          <div className="mt-8 rounded-2xl border border-cyan-500/25 bg-cyan-400/[0.05] p-5">
+            <p className="text-xs uppercase tracking-[0.2em] text-cyan-300">Education</p>
+            <h3 className="mt-2 font-semibold text-white">B.Tech in Computer Science and Engineering</h3>
+            <p className="mt-1 text-sm text-zinc-400">SASTRA Deemed University · Expected 2027</p>
+          </div>
         </div>
         <div className="grid gap-4">
           {interests.map((item, index) => (
