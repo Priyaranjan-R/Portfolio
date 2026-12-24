@@ -1,30 +1,50 @@
 export const projects = [
   {
-    title: "🧠 EEG Emotion Detection API",
-    description:
-      "An intelligent API for real-time emotion classification from EEG signals using the DEAP dataset and ML models.",
-    link: "https://github.com/prism7ai/eeg-emotion-api",
-    tech: ["Python", "FastAPI", "Scikit-learn"],
+    title: "NavX — Pathfinding Visualizer",
+    category: "Algorithms · Interactive systems",
+    description: "A browser-based interactive simulator for exploring pathfinding algorithms including A*, Dijkstra, BFS and DFS. Built with React to make algorithm behaviour visible and easier to understand. Developed collaboratively; see the repository for implementation details.",
+    tech: ["React", "JavaScript", "Algorithms"],
+    link: "https://github.com/Priyaranjan-R/NavX",
+    demo: "https://navx-public.vercel.app/",
   },
   {
-    title: "🪨✂️ Rock Paper Scissors AI",
-    description:
-      "A fun real-time gesture-based game using OpenCV that recognizes your hand sign and plays against you.",
-    link: "https://github.com/prism7ai/stone_paper_scissors_live",
-    tech: ["Python", "OpenCV"],
-  },
-  {
-    title: "📊 Machine Learning Experiments",
-    description:
-      "A sandbox for ML model development — includes clustering, classification, feature engineering, and signal models.",
-    link: "https://github.com/prism7ai/ML",
-    tech: ["Python", "Pandas", "Matplotlib"],
-  },
-  {
-    title: "⚡ Motor Fault Analysis (Private)",
-    description:
-      "Built a private real-time dashboard for current signature analysis, fault detection, and live monitoring using MQTT and Python.",
+    title: "Motor Current Signature Analysis",
+    category: "Industrial systems · Signal processing",
+    description: "Worked on motor-current monitoring and analysis workflows, combining live telemetry, MQTT messaging, FFT-based signal analysis and dashboards for observing machine behaviour.",
+    tech: ["Python", "MQTT", "FFT", "NumPy"],
     link: "",
-    tech: ["Python", "MQTT", "NumPy", "Matplotlib"],
+    demo: "",
+  },
+  {
+    title: "OCR-Based Car Fault Detection",
+    category: "Applied AI · Document understanding",
+    description: "Explored an OCR-driven workflow for extracting and interpreting information from vehicle-related documents, using Python, PaddleOCR and transformer-based components.",
+    tech: ["Python", "PaddleOCR", "Transformers"],
+    link: "",
+    demo: "",
+  },
+  {
+    title: "NextRec — Recommendation Platform",
+    category: "Backend engineering · Personal project",
+    description: "A recommendation platform for anime, movies, TV and games. The backend uses a typed API, relational data modelling and a weighted recommendation approach to organise media discovery.",
+    tech: ["TypeScript", "Node.js", "Express", "PostgreSQL", "Prisma"],
+    link: "https://github.com/Priyaranjan-R/NextRec",
+    demo: "",
+  },
+  {
+    title: "Early-Onset AMD Prediction",
+    category: "Undergraduate minor project · Machine learning",
+    description: "A collaborative college minor project exploring classification of early-onset age-related macular degeneration using systemic health biomarkers. The work included preprocessing, model comparisons and a prediction interface. Results were exploratory and should not be interpreted as clinical validation.",
+    tech: ["Python", "Scikit-learn", "Random Forest", "XGBoost"],
+    link: "",
+    demo: "",
+  },
+  {
+    title: "Robot Simulator",
+    category: "Interactive simulation · Web development",
+    description: "A web-based robot simulation project focused on interactive visualisation and experimentation with robot behaviour.",
+    tech: ["React", "JavaScript"],
+    link: "https://github.com/Priyaranjan-R/robot-sim-react",
+    demo: "https://robot-sim-react.vercel.app/",
   },
 ];
