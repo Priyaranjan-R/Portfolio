@@ -2,60 +2,26 @@ import React from "react";
 import { motion } from "framer-motion";
 import { projects } from "../constants/projects";
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 },
-};
-
 export default function Projects() {
   return (
-    <section id="projects" className="py-24 px-6 max-w-6xl mx-auto">
-      <motion.h2
-        className="text-3xl sm:text-4xl font-bold text-center text-fuchsia-400 mb-12"
-        variants={fadeUp}
-        initial="hidden"
-        whileInView="visible"
-        transition={{ duration: 0.6 }}
-      >
-        🧩 Projects
-      </motion.h2>
-
-      <div className="grid sm:grid-cols-2 gap-8">
+    <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
+      <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div><p className="mb-3 text-sm uppercase tracking-[0.25em] text-cyan-300">Selected work</p><h2 className="text-3xl font-bold text-white sm:text-4xl">Projects & engineering</h2></div>
+        <a href="https://github.com/Priyaranjan-R" target="_blank" rel="noreferrer" className="text-sm text-cyan-300 hover:text-white">More on GitHub ↗</a>
+      </div>
+      <div className="grid gap-5 md:grid-cols-2">
         {projects.map((project, i) => (
-          <motion.div
-            key={i}
-            variants={fadeUp}
-            initial="hidden"
-            whileInView="visible"
-            transition={{ duration: 0.6, delay: i * 0.1 }}
-            className="bg-zinc-900/60 border border-zinc-800 p-6 rounded-xl shadow hover:shadow-fuchsia-600/20 transition"
-          >
-            <h3 className="text-xl font-semibold text-fuchsia-300 mb-2">{project.title}</h3>
-            <p className="text-zinc-400 text-sm mb-3">{project.description}</p>
-
-            <div className="flex flex-wrap gap-2 text-xs mb-4">
-              {project.tech.map((tech, idx) => (
-                <span
-                  key={idx}
-                  className="bg-fuchsia-800/30 text-fuchsia-300 px-2 py-1 rounded-full"
-                >
-                  {tech}
-                </span>
-              ))}
+          <motion.article key={project.title} initial={{ opacity: 0, y: 22 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }} className="flex h-full flex-col rounded-2xl border border-zinc-800 bg-[#111116]/90 p-6 transition hover:-translate-y-1 hover:border-cyan-500/50">
+            <div className="flex items-start justify-between gap-3"><span className="text-xs uppercase tracking-[0.18em] text-zinc-500">{project.category}</span><span className="text-cyan-300">↗</span></div>
+            <h3 className="mt-4 text-xl font-semibold text-white">{project.title}</h3>
+            <p className="mt-3 flex-1 text-sm leading-7 text-zinc-400">{project.description}</p>
+            <div className="mt-5 flex flex-wrap gap-2">{project.tech.map(tag => <span key={tag} className="rounded-full border border-zinc-700 px-3 py-1 text-xs text-zinc-300">{tag}</span>)}</div>
+            <div className="mt-6 flex gap-5 text-sm">
+              {project.link && <a href={project.link} target="_blank" rel="noreferrer" className="text-cyan-300 hover:text-white">Source ↗</a>}
+              {project.demo && <a href={project.demo} target="_blank" rel="noreferrer" className="text-cyan-300 hover:text-white">Live demo ↗</a>}
+              {!project.link && !project.demo && <span className="text-zinc-500">Details available on request</span>}
             </div>
-
-            {project.link ? (
-              <a
-                href={project.link}
-                target="_blank"
-                className="text-sm text-fuchsia-400 hover:text-white underline"
-              >
-                View Code →
-              </a>
-            ) : (
-              <p className="text-sm text-zinc-500 italic">Private Repo</p>
-            )}
-          </motion.div>
+          </motion.article>
         ))}
       </div>
     </section>
