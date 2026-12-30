@@ -114,3 +114,47 @@
  .entry-copy h1{font-size:clamp(48px,13vw,74px)}
  .entry-sub{max-width:260px}
 }
+
+
+/* MATRIX BOOT + SINGLE-DOM LAPTOP PORTAL */
+.matrix-canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.52;pointer-events:none;mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.6) 72%,transparent)}
+.entry-scroll{height:210vh;min-height:1450px;position:relative;background:#020503}
+.entry-sticky{position:sticky;top:0;height:100svh;min-height:560px;overflow:hidden;background:radial-gradient(ellipse at 50% 65%,rgba(44,255,30,.11),transparent 48%),#020503;isolation:isolate}
+.entry-meta{position:absolute;z-index:10;top:28px;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#a5b99e;font:9px var(--mono);letter-spacing:.18em}
+.entry-meta b,.green{color:#a3ff5f}
+.boot-title{position:absolute;z-index:1;left:8vw;top:25%;color:#f0f5ed;pointer-events:none}
+.boot-title small,.boot-title span{font:9px var(--mono);letter-spacing:.2em;color:#9eb39a}
+.boot-title strong{display:block;font-size:clamp(54px,8vw,112px);line-height:.83;letter-spacing:-.085em;margin:22px 0}
+.boot-title em{font-style:normal;color:#a3ff5f}
+.portal-laptop{position:absolute;z-index:3;left:50%;top:52%;width:min(68vw,980px);transform:translate(-50%,-50%) scale(calc(.72 + var(--zoom,1)*.28));transform-origin:center;transition:none;filter:drop-shadow(0 25px 65px rgba(0,0,0,.8))}
+.portal-screen{position:relative;aspect-ratio:16/10;padding:12px;border-radius:16px 16px 8px 8px;background:linear-gradient(145deg,#bac7bd,#3a493d 14%,#101810 34%,#334438 78%,#8b9d8c);border:1px solid #829483;box-shadow:inset 0 1px 2px #e5f4e4}
+.portal-screen:before{content:"";position:absolute;top:4px;left:50%;width:4px;height:4px;border-radius:50%;background:#0a130b}
+.portal-screen-content{position:absolute;inset:12px;border-radius:5px;overflow:hidden;background:#030704;transform-origin:center}
+.screen-boot{position:absolute;inset:0;padding:5%;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 70% 50%,rgba(60,255,40,.15),transparent 45%),#030704;color:#eef5e9}
+.screen-boot>span{font-weight:900;font-size:clamp(10px,1.2vw,18px)}
+.screen-boot>b,.screen-boot>small{font:clamp(5px,.6vw,9px) var(--mono);letter-spacing:.17em;color:#9eb49a}
+.screen-boot>strong{font-size:clamp(25px,4.4vw,62px);line-height:.9;letter-spacing:-.08em}
+.screen-boot em{font-style:normal;color:#a3ff5f}
+.portal-base{position:relative;margin-left:-5%;width:110%;height:28px;clip-path:polygon(4% 0,96% 0,100% 72%,94% 100%,6% 100%,0 72%);background:linear-gradient(180deg,#9ba99d,#526457 22%,#1b281e 55%,#809184 82%,#303b32)}
+.portal-base i{display:inline-block;width:9%;height:3px;margin:3px 1%;background:#344537;border-radius:2px}
+.entry-status{position:absolute;z-index:5;bottom:7%;left:5vw;right:5vw;display:flex;justify-content:space-between;color:#9eb39a;font:9px var(--mono);letter-spacing:.14em}
+.status-dot{width:7px;height:7px;background:#a3ff5f;border-radius:50%;box-shadow:0 0 12px #a3ff5f}
+.entry-progress{position:absolute;z-index:12;bottom:0;left:0;right:0;height:2px;background:rgba(163,255,95,.12)}
+.entry-progress span{display:block;width:100%;height:100%;transform-origin:left;background:#a3ff5f}
+.portfolio-world{position:fixed;z-index:8;left:50%;top:50%;width:100vw;height:100svh;overflow:hidden;transform:translate(-50%,-50%) scale(var(--world-scale,.45));transform-origin:center center;border-radius:14px;background:#030604;box-shadow:0 0 0 3px rgba(160,180,160,.75),0 20px 90px #000;transition:border-radius .12s linear;will-change:transform}
+.portfolio-world.expanded{position:relative;left:auto;top:auto;width:100%;height:auto;min-height:100svh;overflow:visible;transform:none;border-radius:0;box-shadow:none}
+.portfolio-content{width:100%;min-height:100%;background:#030604}
+.portfolio-world:not(.expanded) .portfolio-content{width:100vw;height:100svh;overflow:hidden}
+.portfolio-world:not(.expanded) .topbar{position:absolute}
+@media(max-width:650px){
+ .entry-scroll{height:185vh;min-height:1250px}
+ .boot-title{left:7vw;top:20%}
+ .boot-title strong{font-size:clamp(48px,13vw,76px)}
+ .portal-laptop{width:94vw;top:55%}
+ .portal-screen{padding:6px;border-radius:9px 9px 4px 4px}
+ .portal-screen-content{inset:6px}
+ .portal-base{height:14px}
+ .entry-status{font-size:7px;bottom:6%}
+ .portfolio-world{transform:translate(-50%,-50%) scale(var(--world-scale,.45))}
+}
+@media(prefers-reduced-motion:reduce){.matrix-canvas{display:none}}
