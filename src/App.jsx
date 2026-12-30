@@ -44,13 +44,13 @@ function LaptopExperience(){
   const p=progress;
   return <section className="entry-scroll" id="entry" style={{"--entry-progress":p}}>
     <div className="entry-sticky" style={{"--p":p}}>
-      <div className="entry-meta"><span>[ PR / PORTFOLIO SYSTEM ]</span><span>SCROLL TO ENTER <b>↓</b></span></div>
+      <div className="entry-meta" style={{opacity:1-p}}><span>[ PR / PORTFOLIO SYSTEM ]</span><span>SCROLL TO ENTER <b>↓</b></span></div>
       <div className="entry-copy" style={{opacity:1-p*.82,transform:`translateY(${-p*42}px)`}}>
         <p className="micro-label">PRIYARANJAN R · COMPUTER SCIENCE ENGINEER</p>
         <h1>IDEAS<br/>INTO <em>REALITY.</em></h1>
         <p className="entry-sub">A personal workspace for the things I build, break, learn and bring to life.</p>
       </div>
-      <div className="laptop-wrap" style={{transform:`translate(-50%, ${-p*34}vh) perspective(1400px) rotateX(${10-p*10}deg) scale(${.78+p*2.2})`}}>
+      <div className="laptop-wrap" style={{transform:`translate(-50%, -50%) perspective(1400px) rotateX(${10-p*10}deg) scale(${.78+p*1.35})`}}>
         <div className="laptop-screen">
           <div className="screen-camera"></div>
           <div className="screen-ui">
@@ -64,7 +64,7 @@ function LaptopExperience(){
       </div>
       <div className="entry-hint" style={{opacity:1-p}}><span className="scroll-mouse"></span> KEEP SCROLLING</div>
       <div className="entry-progress"><span style={{transform:`scaleX(${p})`}}></span></div>
-      <div className="entry-coordinate">13°04' N / 80°17' E<br/>DIGITAL WORKSPACE — 001</div>
+      <div className="entry-coordinate" style={{opacity:1-p}}>13°04' N / 80°17' E<br/>DIGITAL WORKSPACE — 001</div>
     </div>
   </section>;
 }
