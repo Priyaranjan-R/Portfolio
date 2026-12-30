@@ -66,7 +66,7 @@ export default function App(){
     <div className="entry-progress"><span style={{transform:`scaleX(${progress})`}}/></div>
    </div>
   </section>
-  <div className="portfolio-world" style={{"--world-scale":.66+.34*progress}}>
+  <div className={progress >= 0.999 ? "portfolio-world expanded" : "portfolio-world"} style={{"--world-scale":.45+.55*progress}}>
    <div className="portfolio-content">
       <header className="topbar"><a className="wordmark" href="#home" aria-label="Priyaranjan home">PR<span>.</span></a><button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>{menuOpen?"CLOSE −":"MENU +"}</button><nav className={menuOpen?"navigation open":"navigation"} aria-label="Main navigation">{[["01","HOME","#home"],["02","WORK","#work"],["03","ABOUT","#about"],["04","EXPERIENCE","#experience"]].map(([n,l,h])=><a key={h} href={h} onClick={closeMenu}><small>{n}</small>{l}</a>)}</nav><a className="top-contact" href="https://mail.google.com/mail/?view=cm&fs=1&to=rpriyaranjan63%40gmail.com" target="_blank" rel="noreferrer">GET IN TOUCH <Arrow/></a></header>
   <main id="main">
