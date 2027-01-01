@@ -8,7 +8,6 @@ const PROFILE = {
   email: "rpriyaranjan63@gmail.com",
   linkedin: "https://linkedin.com/in/priyaranjan-r-31885127a",
   github: "https://github.com/Priyaranjan-R",
-  portfolio: "https://priyaranjanr-portfolio.netlify.app/",
 };
 
 const projects = [
@@ -674,16 +673,7 @@ export default function App() {
   const screenWidth = useTransform(scrollYProgress, [0, 1], [startWidth, viewport.width]);
   const screenHeight = useTransform(scrollYProgress, [0, 1], [startHeight, viewport.height]);
   const screenRadius = useTransform(scrollYProgress, [0, 0.75, 1], [10, 4, 0]);
-  const contentScale = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [Math.min(startWidth / viewport.width, startHeight / viewport.height), 1]
-  );
-  const contentOffsetX = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [(viewport.width - viewport.width * Math.min(startWidth / viewport.width, startHeight / viewport.height)) / 2, 0]
-  );
+  const contentScale = useTransform(scrollYProgress, [0, 1], [startWidth / viewport.width, 1]);
   const shellOpacity = useTransform(scrollYProgress, [0, 0.55, 0.78], [1, 0.9, 0]);
   const introOpacity = useTransform(scrollYProgress, [0, 0.28, 0.65], [1, 0.65, 0]);
   const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -692,12 +682,7 @@ export default function App() {
     left: startX - 16,
     top: startY - 16,
     width: startWidth + 32,
-    height: startHeight + 92,
-  };
-  const baseStyle = {
-    left: startX - 42,
-    top: startY + startHeight + 18,
-    width: startWidth + 84,
+    height: startHeight + 18,
   };
 
   const closeMenu = () => setMenuOpen(false);
@@ -751,8 +736,8 @@ export default function App() {
             }}
           >
             <motion.div
-              className="portal-screen-content"
-              style={{ x: contentOffsetX, scale: contentScale }}
+              className={entered ? "portal-screen-content portal-screen-content-complete" : "portal-screen-content"}
+              style={entered ? undefined : { scale: contentScale }}
             >
               <PortfolioDocument
                 menuOpen={menuOpen}
