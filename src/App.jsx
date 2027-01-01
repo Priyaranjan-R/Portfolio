@@ -565,6 +565,7 @@ export default function App() {
   const screenWidth = useTransform(scrollYProgress, [0, 1], [innerWidth, viewport.width]);
   const screenHeight = useTransform(scrollYProgress, [0, 1], [innerHeight, viewport.height]);
   const screenRadius = useTransform(scrollYProgress, [0, 0.75, 1], [mobile ? 5 : 10, 4, 0]);
+  const contentScale = useTransform(scrollYProgress, [0, 1], [innerWidth / viewport.width, 1]);
   const shellOpacity = useTransform(scrollYProgress, [0, 0.55, 0.78], [1, 0.9, 0]);
   const introOpacity = useTransform(scrollYProgress, [0, 0.28, 0.65], [1, 0.65, 0]);
   const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -612,6 +613,7 @@ export default function App() {
           >
             <motion.div
               className={entered ? "portal-screen-content portal-screen-content-complete" : "portal-screen-content"}
+              style={entered ? undefined : { scale: contentScale }}
             >
               <PortfolioDocument menuOpen={menuOpen} closeMenu={closeMenu} setMenuOpen={setMenuOpen} />
             </motion.div>
