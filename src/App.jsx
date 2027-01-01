@@ -53,12 +53,10 @@ export default function App(){
    <div className="entry-sticky">
     <MatrixRain/>
     <div className="entry-meta" style={{opacity:1-progress}}><span>[ PR / SYSTEM BOOT ]</span><span>SCROLL TO INITIALIZE <b>↓</b></span></div>
-    <div className="boot-title" style={{opacity:1-progress}}><small>WELCOME TO MY DIGITAL SPACE</small><strong>ENTER<br/><em>THE SYSTEM.</em></strong><span>SCROLL TO ACCESS PORTFOLIO</span></div>
+    <div className="boot-title" style={{opacity:Math.max(0,1-progress*2.8)}}><small>WELCOME TO MY DIGITAL SPACE</small><strong>ENTER<br/><em>THE SYSTEM.</em></strong><span>SCROLL TO ACCESS PORTFOLIO</span></div>
     <div className="portal-laptop" style={{"--zoom":.66+.34*progress,"--frame":1-progress}}>
      <div className="portal-screen">
-      <div className="portal-screen-content" style={{transform:`translate(-50%,-50%) scale(${.66+.34*progress})`}}>
-       <div className="screen-boot" style={{opacity:1-progress}}><span>PR<span className="green">.</span></span><b>PORTFOLIO SYSTEM // ONLINE</b><strong>I BUILD THINGS<br/><em>THAT MOVE IDEAS.</em></strong><small>FULL-STACK · AI / ML · ROBOTICS</small></div>
-      </div>
+      <div className="portal-screen-content" aria-hidden="true"></div>
      </div>
      <div className="portal-base"><i/><i/><i/><i/><i/></div>
     </div>
@@ -66,7 +64,7 @@ export default function App(){
     <div className="entry-progress"><span style={{transform:`scaleX(${progress})`}}/></div>
    </div>
   </section>
-  <div className={progress >= 0.999 ? "portfolio-world expanded" : "portfolio-world"} style={{"--world-scale":.45+.55*progress}}>
+  <div className={progress >= 0.999 ? "portfolio-world expanded" : "portfolio-world"} style={{"--world-x":.68+.32*progress,"--world-y":.76+.24*progress}}>
    <div className="portfolio-content">
       <header className="topbar"><a className="wordmark" href="#home" aria-label="Priyaranjan home">PR<span>.</span></a><button className="menu-toggle" onClick={()=>setMenuOpen(!menuOpen)} aria-expanded={menuOpen}>{menuOpen?"CLOSE −":"MENU +"}</button><nav className={menuOpen?"navigation open":"navigation"} aria-label="Main navigation">{[["01","HOME","#home"],["02","WORK","#work"],["03","ABOUT","#about"],["04","EXPERIENCE","#experience"]].map(([n,l,h])=><a key={h} href={h} onClick={closeMenu}><small>{n}</small>{l}</a>)}</nav><a className="top-contact" href="https://mail.google.com/mail/?view=cm&fs=1&to=rpriyaranjan63%40gmail.com" target="_blank" rel="noreferrer">GET IN TOUCH <Arrow/></a></header>
   <main id="main">
