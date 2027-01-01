@@ -550,24 +550,21 @@ export default function App() {
 
   const mobile = viewport.width < 700;
   const startWidth = Math.min(viewport.width * (mobile ? 0.88 : 0.78), 1160);
-  const shellScale = startWidth / viewport.width;
-  const startHeight = mobile
-    ? Math.min(viewport.height * 0.34, (startWidth + 20) / 1.6)
-    : viewport.height * shellScale;
   const startX = (viewport.width - startWidth) / 2;
+  // Keep the laptop display close to a 16:10 panel at both desktop and mobile sizes.
+  const innerInsetX = mobile ? 6 : 10;
+  const innerInsetY = mobile ? 6 : 10;
+  const innerWidth = startWidth + (mobile ? 20 : 12);
+  const innerHeight = innerWidth / 1.6;
+  const startHeight = innerHeight + (mobile ? -4 : 4);
   const startY = (viewport.height - startHeight) / 2;
-  // The content window aligns to the laptop bezel's inner edge (6px left/top, 6px right, 8px bottom).
-  const screenStartX = startX - 10;
-  const screenStartY = startY - 10;
-  const screenStartWidth = startWidth + 20;
-  const screenStartHeight = startHeight + 4;
-  const scaleAtEntry = screenStartWidth / viewport.width;
+  const screenStartX = startX - 16 + innerInsetX;
+  const screenStartY = startY - 16 + innerInsetY;
   const screenLeft = useTransform(scrollYProgress, [0, 1], [screenStartX, 0]);
   const screenTop = useTransform(scrollYProgress, [0, 1], [screenStartY, 0]);
-  const screenWidth = useTransform(scrollYProgress, [0, 1], [screenStartWidth, viewport.width]);
-  const screenHeight = useTransform(scrollYProgress, [0, 1], [screenStartHeight, viewport.height]);
-  const screenRadius = useTransform(scrollYProgress, [0, 0.75, 1], [10, 4, 0]);
-  const contentScale = useTransform(scrollYProgress, [0, 1], [scaleAtEntry, 1]);
+  const screenWidth = useTransform(scrollYProgress, [0, 1], [innerWidth, viewport.width]);
+  const screenHeight = useTransform(scrollYProgress, [0, 1], [innerHeight, viewport.height]);
+  const screenRadius = useTransform(scrollYProgress, [0, 0.75, 1], [mobile ? 5 : 10, 4, 0]);
   const shellOpacity = useTransform(scrollYProgress, [0, 0.55, 0.78], [1, 0.9, 0]);
   const introOpacity = useTransform(scrollYProgress, [0, 0.28, 0.65], [1, 0.65, 0]);
   const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -615,7 +612,6 @@ export default function App() {
           >
             <motion.div
               className={entered ? "portal-screen-content portal-screen-content-complete" : "portal-screen-content"}
-              style={entered ? undefined : { scale: contentScale }}
             >
               <PortfolioDocument menuOpen={menuOpen} closeMenu={closeMenu} setMenuOpen={setMenuOpen} />
             </motion.div>
