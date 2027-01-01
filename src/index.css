@@ -158,3 +158,18 @@
  .portfolio-world{transform:translate(-50%,-50%) scale(var(--world-scale,.45))}
 }
 @media(prefers-reduced-motion:reduce){.matrix-canvas{display:none}}
+
+/* Actual portfolio surface is aligned over the laptop display. */
+.portal-screen-content{display:none}
+.portfolio-world{position:fixed;z-index:6;left:50%;top:52%;width:100vw;height:100svh;overflow:hidden;transform:translate(-50%,-50%) scale(var(--world-x,.68),var(--world-y,.76));transform-origin:center center;border-radius:4px;background:#030604;box-shadow:none;transition:none;will-change:transform}
+.portfolio-world.expanded{position:fixed;inset:0;left:0;top:0;width:100vw;height:100svh;min-height:100svh;overflow-y:auto;overflow-x:hidden;transform:none;border-radius:0;box-shadow:none}
+.portfolio-content{width:100%;min-height:100%;background:#030604}
+.portfolio-world:not(.expanded) .portfolio-content{width:100vw;height:100svh;min-height:100svh;overflow:hidden}
+.portfolio-world:not(.expanded) .topbar{position:absolute}
+.portal-laptop{z-index:4}
+.entry-scroll{height:210vh}
+.entry-sticky{z-index:5}
+@media(max-width:650px){
+ .portfolio-world{top:55%;transform:translate(-50%,-50%) scale(var(--world-x,.94),var(--world-y,.53))}
+ .portfolio-world.expanded{top:0;left:0;transform:none}
+}
