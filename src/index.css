@@ -388,3 +388,58 @@ a:hover .arrow-mark { transform: translate(3px,-2px); }
   .hero-role { font-size: 6px; }
   .hero-foot { font-size: 6px; }
 }
+
+
+/* One content tree inside the expanding laptop viewport. */
+.portal-screen-content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  min-height: 100svh;
+  transform-origin: top left;
+  background: var(--bg);
+  will-change: transform;
+}
+.portal-screen-content .portfolio-document {
+  width: 100%;
+  min-height: 100svh;
+}
+.portal-screen-content-complete {
+  position: relative;
+  top: auto;
+  left: auto;
+  width: 100%;
+  min-height: 0;
+  transform: none !important;
+}
+.portal-screen {
+  border-radius: 3px;
+  background: var(--bg);
+}
+.portal-screen-complete {
+  min-height: 0;
+}
+.entry-stage-complete {
+  min-height: 0;
+}
+.entry-stage-complete .portal-screen-content .portfolio-document {
+  min-height: 0;
+}
+@media (max-width: 680px) {
+  .entry-caption {
+    top: 12%;
+    max-width: 78vw;
+  }
+  .entry-caption strong {
+    font-size: clamp(42px, 11vw, 66px);
+  }
+  .laptop-shell {
+    border-radius: 11px 11px 6px 6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portal-screen-content {
+    transform: none !important;
+  }
+}
