@@ -550,16 +550,22 @@ export default function App() {
 
   const mobile = viewport.width < 700;
   const startWidth = Math.min(viewport.width * (mobile ? 0.88 : 0.78), 1160);
-  const scaleAtEntry = startWidth / viewport.width;
+  const shellScale = startWidth / viewport.width;
   const startHeight = mobile
-    ? Math.min(viewport.height * 0.34, startWidth / 1.6)
-    : viewport.height * scaleAtEntry;
+    ? Math.min(viewport.height * 0.34, (startWidth + 20) / 1.6)
+    : viewport.height * shellScale;
   const startX = (viewport.width - startWidth) / 2;
   const startY = (viewport.height - startHeight) / 2;
-  const screenLeft = useTransform(scrollYProgress, [0, 1], [startX, 0]);
-  const screenTop = useTransform(scrollYProgress, [0, 1], [startY, 0]);
-  const screenWidth = useTransform(scrollYProgress, [0, 1], [startWidth, viewport.width]);
-  const screenHeight = useTransform(scrollYProgress, [0, 1], [startHeight, viewport.height]);
+  // The content window aligns to the laptop bezel's inner edge (6px left/top, 6px right, 8px bottom).
+  const screenStartX = startX - 10;
+  const screenStartY = startY - 10;
+  const screenStartWidth = startWidth + 20;
+  const screenStartHeight = startHeight + 4;
+  const scaleAtEntry = screenStartWidth / viewport.width;
+  const screenLeft = useTransform(scrollYProgress, [0, 1], [screenStartX, 0]);
+  const screenTop = useTransform(scrollYProgress, [0, 1], [screenStartY, 0]);
+  const screenWidth = useTransform(scrollYProgress, [0, 1], [screenStartWidth, viewport.width]);
+  const screenHeight = useTransform(scrollYProgress, [0, 1], [screenStartHeight, viewport.height]);
   const screenRadius = useTransform(scrollYProgress, [0, 0.75, 1], [10, 4, 0]);
   const contentScale = useTransform(scrollYProgress, [0, 1], [scaleAtEntry, 1]);
   const shellOpacity = useTransform(scrollYProgress, [0, 0.55, 0.78], [1, 0.9, 0]);
