@@ -360,14 +360,10 @@ function PortfolioDocument({ menuOpen, closeMenu, setMenuOpen }) {
   return (
     <div className="portfolio-document" id="home">
       <header className="topbar">
-        <a className="wordmark" href="#home" aria-label="Priyaranjan, home">
-          PR<span>.</span>
-        </a>
+        <a className="wordmark" href="#home" aria-label="Priyaranjan, home">PR<span>.</span></a>
         <nav className={menuOpen ? "navigation navigation-open" : "navigation"} aria-label="Main navigation">
           {navItems.map(([number, label, href]) => (
-            <a href={href} key={href} onClick={closeMenu}>
-              <small>{number}</small>{label}
-            </a>
+            <a href={href} key={href} onClick={closeMenu}><small>{number}</small>{label}</a>
           ))}
         </nav>
         <a
@@ -375,18 +371,14 @@ function PortfolioDocument({ menuOpen, closeMenu, setMenuOpen }) {
           href="https://mail.google.com/mail/?view=cm&fs=1&to=rpriyaranjan63%40gmail.com"
           target="_blank"
           rel="noreferrer"
-        >
-          LET'S TALK <Arrow />
-        </a>
+        >LET'S TALK <Arrow /></a>
         <button
           className="menu-toggle"
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-expanded={menuOpen}
           aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-        >
-          {menuOpen ? "CLOSE −" : "MENU +"}
-        </button>
+        >{menuOpen ? "CLOSE −" : "MENU +"}</button>
       </header>
 
       <main id="main-content">
@@ -396,11 +388,7 @@ function PortfolioDocument({ menuOpen, closeMenu, setMenuOpen }) {
             <div className="hero-copy">
               <div className="eyebrow reveal"><span className="eyebrow-dot" /> OPEN TO BUILDING WHAT'S NEXT</div>
               <p className="hero-role reveal">FULL-STACK SOFTWARE <i>/</i> BACKEND <i>/</i> AI & ML</p>
-              <h1 id="hero-title" className="reveal">
-                I BUILD<br />
-                <span>THINGS THAT</span><br />
-                <em>MOVE IDEAS.</em>
-              </h1>
+              <h1 id="hero-title" className="reveal">I BUILD<br /><span>THINGS THAT</span><br /><em>MOVE IDEAS.</em></h1>
               <p className="hero-intro reveal">
                 I'm Priyaranjan — a Computer Science student who moves between product interfaces,
                 backend systems and applied AI to turn complex ideas into useful software.
@@ -410,13 +398,8 @@ function PortfolioDocument({ menuOpen, closeMenu, setMenuOpen }) {
                 <a className="button button-quiet" href="#contact">GET IN TOUCH <Arrow /></a>
               </div>
             </div>
-
             <aside className="hero-console reveal" aria-label="Developer profile summary">
-              <div className="console-top">
-                <div className="console-lights"><i /><i /><i /></div>
-                <span>PROFILE / 001</span>
-                <span>LIVE</span>
-              </div>
+              <div className="console-top"><div className="console-lights"><i /><i /><i /></div><span>PROFILE / 001</span><span>LIVE</span></div>
               <div className="console-body">
                 <p className="console-command"><span>$</span> whoami</p>
                 <h2>Priyaranjan R.</h2>
@@ -429,20 +412,14 @@ function PortfolioDocument({ menuOpen, closeMenu, setMenuOpen }) {
               </div>
             </aside>
           </div>
-          <div className="hero-foot reveal">
-            <span>CHENNAI, INDIA</span>
-            <span>2023 — 2027 / B.TECH COMPUTER SCIENCE</span>
-            <span>SCROLL TO EXPLORE ↓</span>
-          </div>
+          <div className="hero-foot reveal"><span>CHENNAI, INDIA</span><span>2023 — 2027 / B.TECH COMPUTER SCIENCE</span><span>SCROLL TO EXPLORE ↓</span></div>
         </section>
 
         <div className="ticker" aria-label="Areas of work">
           <div className="ticker-track">
             {Array.from({ length: 2 }).map((_, index) => (
               <div className="ticker-set" key={index} aria-hidden={index === 1}>
-                {["SOFTWARE ENGINEERING", "BACKEND SYSTEMS", "APPLIED AI / ML", "FULL-STACK PRODUCTS", "REAL-TIME ANALYTICS"].map((label) => (
-                  <span key={label}>{label}<i>✳</i></span>
-                ))}
+                {["SOFTWARE ENGINEERING", "BACKEND SYSTEMS", "APPLIED AI / ML", "FULL-STACK PRODUCTS", "REAL-TIME ANALYTICS"].map((label) => <span key={label}>{label}<i>✳</i></span>)}
               </div>
             ))}
           </div>
@@ -451,53 +428,22 @@ function PortfolioDocument({ menuOpen, closeMenu, setMenuOpen }) {
         <section className="work section-pad" id="work">
           <div className="section-index reveal"><span>01</span> / SELECTED WORK <i /></div>
           <div className="section-heading">
-            <div>
-              <p className="section-kicker reveal">A SMALL WINDOW INTO HOW I THINK.</p>
-              <h2 className="section-title reveal">IDEAS, BUILT<br /><em>INTO REALITY.</em></h2>
-            </div>
-            <p className="section-aside reveal">
-              Two projects that bring together the parts of engineering I enjoy most:
-              building useful products and making intelligent systems practical.
-            </p>
+            <div><p className="section-kicker reveal">A SMALL WINDOW INTO HOW I THINK.</p><h2 className="section-title reveal">IDEAS, BUILT<br /><em>INTO REALITY.</em></h2></div>
+            <p className="section-aside reveal">Two projects that bring together the parts of engineering I enjoy most: building useful products and making intelligent systems practical.</p>
           </div>
-          <div className="project-grid">
-            {projects.map((project) => <ProjectCard project={project} key={project.name} />)}
-          </div>
-          <div className="work-footer reveal">
-            <span>MORE CODE, EXPERIMENTS AND OPEN-SOURCE WORK</span>
-            <a href={PROFILE.github} target="_blank" rel="noreferrer">EXPLORE GITHUB <Arrow /></a>
-          </div>
+          <div className="project-grid">{projects.map((project) => <ProjectCard project={project} key={project.name} />)}</div>
+          <div className="work-footer reveal"><span>MORE CODE, EXPERIMENTS AND OPEN-SOURCE WORK</span><a href={PROFILE.github} target="_blank" rel="noreferrer">EXPLORE GITHUB <Arrow /></a></div>
         </section>
 
         <section className="about section-pad" id="about">
           <div className="section-index reveal"><span>02</span> / THE PERSON <i /></div>
           <div className="about-layout">
-            <div className="about-heading">
-              <p className="section-kicker reveal">CURIOUS BY DEFAULT. BUILDER BY CHOICE.</p>
-              <h2 className="section-title reveal">I LIKE TO<br /><em>UNDERSTAND</em><br />THE WHOLE<br />SYSTEM.</h2>
-            </div>
+            <div className="about-heading"><p className="section-kicker reveal">CURIOUS BY DEFAULT. BUILDER BY CHOICE.</p><h2 className="section-title reveal">I LIKE TO<br /><em>UNDERSTAND</em><br />THE WHOLE<br />SYSTEM.</h2></div>
             <div className="about-copy reveal">
-              <p className="about-lead">
-                From the first line of code to the last moving part, I'm interested in how everything fits together.
-              </p>
-              <p>
-                I'm a final-year B.Tech Computer Science and Engineering student at SASTRA Deemed University.
-                I enjoy working across the stack: understanding a problem, modelling the data, designing
-                the backend, building the interface and making the pieces work as one.
-              </p>
-              <p>
-                My experience includes full-stack product development, multilingual AI tooling, OCR workflows
-                and real-time industrial analytics. I value clean architecture, dependable engineering and
-                learning by building.
-              </p>
-              <div className="education-card">
-                <div className="education-icon">S</div>
-                <div>
-                  <small>EDUCATION / 2023 — 2027 (EXPECTED)</small>
-                  <strong>B.Tech in Computer Science & Engineering</strong>
-                  <span>SASTRA Deemed University · Kumbakonam, India</span>
-                </div>
-              </div>
+              <p className="about-lead">From the first line of code to the last moving part, I'm interested in how everything fits together.</p>
+              <p>I'm a final-year B.Tech Computer Science and Engineering student at SASTRA Deemed University. I enjoy working across the stack: understanding a problem, modelling the data, designing the backend, building the interface and making the pieces work as one.</p>
+              <p>My experience includes full-stack product development, multilingual AI tooling, OCR workflows and real-time industrial analytics. I value clean architecture, dependable engineering and learning by building.</p>
+              <div className="education-card"><div className="education-icon">S</div><div><small>EDUCATION / 2023 — 2027 (EXPECTED)</small><strong>B.Tech in Computer Science & Engineering</strong><span>SASTRA Deemed University · Kumbakonam, India</span></div></div>
             </div>
           </div>
           <div className="about-values">
@@ -510,62 +456,32 @@ function PortfolioDocument({ menuOpen, closeMenu, setMenuOpen }) {
         <section className="experience section-pad" id="experience">
           <div className="section-index reveal"><span>03</span> / EXPERIENCE <i /></div>
           <div className="section-heading">
-            <div>
-              <p className="section-kicker reveal">LEARNING BEYOND THE CLASSROOM.</p>
-              <h2 className="section-title reveal">LEARN BY<br /><em>BUILDING.</em></h2>
-            </div>
-            <p className="section-aside reveal">
-              Different environments, different problems — each experience added another layer
-              to how I approach software and engineering.
-            </p>
+            <div><p className="section-kicker reveal">LEARNING BEYOND THE CLASSROOM.</p><h2 className="section-title reveal">LEARN BY<br /><em>BUILDING.</em></h2></div>
+            <p className="section-aside reveal">Different environments, different problems — each experience added another layer to how I approach software and engineering.</p>
           </div>
           <div className="experience-list">
             {experience.map((item) => (
               <article className="experience-item reveal" key={item.number}>
                 <div className="experience-number">{item.number}</div>
-                <div className="experience-main">
-                  <h3>{item.role}</h3>
-                  <p className="experience-company">{item.company}</p>
-                  <ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
-                </div>
+                <div className="experience-main"><h3>{item.role}</h3><p className="experience-company">{item.company}</p><ul>{item.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul></div>
                 <div className="experience-meta"><strong>{item.period}</strong><span>{item.location}</span></div>
               </article>
             ))}
           </div>
-          <div className="leadership-card reveal">
-            <div className="leadership-mark">R</div>
-            <div>
-              <small>STUDENT LEADERSHIP</small>
-              <h3>Club Lead — Robotics Club</h3>
-              <p>SASTRA Deemed University</p>
-            </div>
-            <span className="leadership-side">LEADERSHIP / COLLABORATION / ROBOTICS</span>
-          </div>
+          <div className="leadership-card reveal"><div className="leadership-mark">R</div><div><small>STUDENT LEADERSHIP</small><h3>Club Lead — Robotics Club</h3><p>SASTRA Deemed University</p></div><span className="leadership-side">LEADERSHIP / COLLABORATION / ROBOTICS</span></div>
         </section>
 
         <section className="stack section-pad" id="stack">
           <div className="section-index reveal"><span>04</span> / TECHNICAL TOOLKIT <i /></div>
           <div className="section-heading">
-            <div>
-              <p className="section-kicker reveal">THE RIGHT TOOL FOR THE RIGHT PROBLEM.</p>
-              <h2 className="section-title reveal">A STACK THAT<br /><em>STAYS CURIOUS.</em></h2>
-            </div>
-            <p className="section-aside reveal">
-              A practical toolkit spanning programming, application development, data, AI
-              and the systems that connect them.
-            </p>
+            <div><p className="section-kicker reveal">THE RIGHT TOOL FOR THE RIGHT PROBLEM.</p><h2 className="section-title reveal">A STACK THAT<br /><em>STAYS CURIOUS.</em></h2></div>
+            <p className="section-aside reveal">A practical toolkit spanning programming, application development, data, AI and the systems that connect them.</p>
           </div>
           <div className="skill-groups">
             {skillGroups.map((group) => (
               <article className="skill-group reveal" key={group.number}>
-                <div className="skill-group-head">
-                  <span>{group.number}</span>
-                  <h3>{group.title}</h3>
-                  <small>{group.note}</small>
-                </div>
-                <div className="skill-tags">
-                  {group.items.map((item) => <span key={item}>{item}</span>)}
-                </div>
+                <div className="skill-group-head"><span>{group.number}</span><h3>{group.title}</h3><small>{group.note}</small></div>
+                <div className="skill-tags">{group.items.map((item) => <span key={item}>{item}</span>)}</div>
               </article>
             ))}
           </div>
@@ -574,62 +490,30 @@ function PortfolioDocument({ menuOpen, closeMenu, setMenuOpen }) {
         <section className="credentials section-pad" id="credentials">
           <div className="section-index reveal"><span>05</span> / CREDENTIALS <i /></div>
           <div className="credentials-layout">
-            <div>
-              <p className="section-kicker reveal">PROOF OF PRACTICE. ROOM TO GROW.</p>
-              <h2 className="section-title reveal">ALWAYS<br /><em>LEARNING.</em></h2>
-              <p className="credentials-intro reveal">
-                Formal learning alongside hands-on work — building a foundation and continuing to expand it.
-              </p>
-            </div>
+            <div><p className="section-kicker reveal">PROOF OF PRACTICE. ROOM TO GROW.</p><h2 className="section-title reveal">ALWAYS<br /><em>LEARNING.</em></h2><p className="credentials-intro reveal">Formal learning alongside hands-on work — building a foundation and continuing to expand it.</p></div>
             <div className="certification-list">
               {certifications.map((cert, index) => (
                 <article className="certification-item reveal" key={cert.name}>
-                  <span className="cert-number">0{index + 1}</span>
-                  <div><small>{cert.type}</small><h3>{cert.name}</h3><p>{cert.issuer}</p></div>
-                  <span className="cert-arrow">↗</span>
+                  <span className="cert-number">0{index + 1}</span><div><small>{cert.type}</small><h3>{cert.name}</h3><p>{cert.issuer}</p></div><span className="cert-arrow">↗</span>
                 </article>
               ))}
             </div>
           </div>
-          <div className="beyond-code reveal">
-            <span>WHEN I'M NOT BUILDING</span>
-            <div>{interests.map((interest) => <b key={interest}>{interest}</b>)}</div>
-          </div>
+          <div className="beyond-code reveal"><span>WHEN I'M NOT BUILDING</span><div>{interests.map((interest) => <b key={interest}>{interest}</b>)}</div></div>
         </section>
 
         <section className="contact section-pad" id="contact">
           <div className="section-index reveal"><span>06</span> / OPEN CHANNEL <i /></div>
           <div className="contact-layout">
-            <div className="contact-heading reveal">
-              <p className="section-kicker">HAVE A GOOD PROBLEM?</p>
-              <h2>LET'S MAKE<br /><em>IT HAPPEN.</em></h2>
-            </div>
+            <div className="contact-heading reveal"><p className="section-kicker">HAVE A GOOD PROBLEM?</p><h2>LET'S MAKE<br /><em>IT HAPPEN.</em></h2></div>
             <div className="contact-copy reveal">
-              <p>
-                Interested in software engineering, backend systems, AI/ML or building something
-                useful? I'm always open to meaningful conversations and opportunities.
-              </p>
-              <a
-                className="contact-email"
-                href="https://mail.google.com/mail/?view=cm&fs=1&to=rpriyaranjan63%40gmail.com"
-                target="_blank"
-                rel="noreferrer"
-              >
-                rpriyaranjan63@gmail.com <Arrow />
-              </a>
+              <p>Interested in software engineering, backend systems, AI/ML or building something useful? I'm always open to meaningful conversations and opportunities.</p>
+              <a className="contact-email" href="https://mail.google.com/mail/?view=cm&fs=1&to=rpriyaranjan63%40gmail.com" target="_blank" rel="noreferrer">rpriyaranjan63@gmail.com <Arrow /></a>
               <a className="contact-phone" href="tel:+919790758254">{PROFILE.phone}</a>
-              <div className="social-links">
-                <a href={PROFILE.github} target="_blank" rel="noreferrer">GITHUB <Arrow /></a>
-                <a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LINKEDIN <Arrow /></a>
-                <a href="mailto:rpriyaranjan63@gmail.com">EMAIL <Arrow /></a>
-              </div>
+              <div className="social-links"><a href={PROFILE.github} target="_blank" rel="noreferrer">GITHUB <Arrow /></a><a href={PROFILE.linkedin} target="_blank" rel="noreferrer">LINKEDIN <Arrow /></a><a href="mailto:rpriyaranjan63@gmail.com">EMAIL <Arrow /></a></div>
             </div>
           </div>
-          <footer className="footer">
-            <a className="wordmark" href="#home">PR<span>.</span></a>
-            <span>DESIGNED WITH INTENT. BUILT WITH CURIOSITY.</span>
-            <a href="#home">BACK TO TOP ↑</a>
-          </footer>
+          <footer className="footer"><a className="wordmark" href="#home">PR<span>.</span></a><span>DESIGNED WITH INTENT. BUILT WITH CURIOSITY.</span><a href="#home">BACK TO TOP ↑</a></footer>
         </section>
       </main>
     </div>
@@ -664,8 +548,12 @@ export default function App() {
     }
   });
 
-  const startWidth = Math.min(viewport.width * (viewport.width < 700 ? 0.88 : 0.78), 1160);
-  const startHeight = Math.min(viewport.height * (viewport.width < 700 ? 0.46 : 0.72), 720);
+  const mobile = viewport.width < 700;
+  const startWidth = Math.min(viewport.width * (mobile ? 0.88 : 0.78), 1160);
+  const scaleAtEntry = startWidth / viewport.width;
+  const startHeight = mobile
+    ? Math.min(viewport.height * 0.34, startWidth / 1.6)
+    : viewport.height * scaleAtEntry;
   const startX = (viewport.width - startWidth) / 2;
   const startY = (viewport.height - startHeight) / 2;
   const screenLeft = useTransform(scrollYProgress, [0, 1], [startX, 0]);
@@ -673,7 +561,7 @@ export default function App() {
   const screenWidth = useTransform(scrollYProgress, [0, 1], [startWidth, viewport.width]);
   const screenHeight = useTransform(scrollYProgress, [0, 1], [startHeight, viewport.height]);
   const screenRadius = useTransform(scrollYProgress, [0, 0.75, 1], [10, 4, 0]);
-  const contentScale = useTransform(scrollYProgress, [0, 1], [startWidth / viewport.width, 1]);
+  const contentScale = useTransform(scrollYProgress, [0, 1], [scaleAtEntry, 1]);
   const shellOpacity = useTransform(scrollYProgress, [0, 0.55, 0.78], [1, 0.9, 0]);
   const introOpacity = useTransform(scrollYProgress, [0, 0.28, 0.65], [1, 0.65, 0]);
   const progressScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -690,36 +578,24 @@ export default function App() {
   return (
     <div className="site-shell">
       <a className="skip-link" href="#main-content">Skip to content</a>
-      <section
-        className={entered ? "entry-scroll entry-complete" : "entry-scroll"}
-        ref={entryRef}
-        aria-label="Portfolio entry"
-      >
+      <section className={entered ? "entry-scroll entry-complete" : "entry-scroll"} ref={entryRef} aria-label="Portfolio entry">
         <div className={entered ? "entry-stage entry-stage-complete" : "entry-stage"}>
           {!entered && <MatrixRain />}
           {!entered && (
             <>
-              <div className="entry-meta" style={{ opacity: 1 }}>
-                <span><i /> PR / DIGITAL PORTFOLIO</span>
-                <span>SCROLL TO ENTER <b>↓</b></span>
-              </div>
+              <div className="entry-meta"><span><i /> PR / DIGITAL PORTFOLIO</span><span>SCROLL TO ENTER <b>↓</b></span></div>
               <motion.div className="entry-caption" style={{ opacity: introOpacity }}>
                 <small>WELCOME TO MY DIGITAL SPACE</small>
                 <strong>BUILT WITH<br /><em>CURIOSITY.</em></strong>
                 <span>ONE SCROLL TO EXPLORE</span>
               </motion.div>
               <motion.div className="laptop-shell" style={{ ...shellStyle, opacity: shellOpacity }}>
-                <div className="laptop-bezel" />
-                <div className="laptop-camera" />
-                <div className="laptop-base">
-                  <div className="trackpad" />
-                  <div className="base-notch" />
-                </div>
+                <div className="laptop-bezel" /><div className="laptop-camera" />
+                <div className="laptop-base"><div className="trackpad" /><div className="base-notch" /></div>
                 <div className="laptop-reflection" />
               </motion.div>
               <motion.div className="entry-status" style={{ opacity: introOpacity }}>
-                <span className="status-pulse" /> SYSTEM ONLINE
-                <span>CHENNAI / INDIA</span>
+                <span className="status-pulse" /> SYSTEM ONLINE <span>CHENNAI / INDIA</span>
               </motion.div>
               <div className="entry-progress"><motion.span style={{ scaleX: progressScale }} /></div>
             </>
@@ -728,22 +604,14 @@ export default function App() {
           <motion.div
             className={entered ? "portal-screen portal-screen-complete" : "portal-screen"}
             style={entered ? undefined : {
-              left: screenLeft,
-              top: screenTop,
-              width: screenWidth,
-              height: screenHeight,
-              borderRadius: screenRadius,
+              left: screenLeft, top: screenTop, width: screenWidth, height: screenHeight, borderRadius: screenRadius,
             }}
           >
             <motion.div
               className={entered ? "portal-screen-content portal-screen-content-complete" : "portal-screen-content"}
               style={entered ? undefined : { scale: contentScale }}
             >
-              <PortfolioDocument
-                menuOpen={menuOpen}
-                closeMenu={closeMenu}
-                setMenuOpen={setMenuOpen}
-              />
+              <PortfolioDocument menuOpen={menuOpen} closeMenu={closeMenu} setMenuOpen={setMenuOpen} />
             </motion.div>
           </motion.div>
         </div>
